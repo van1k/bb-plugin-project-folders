@@ -3745,8 +3745,8 @@ export default async function plugin(bb: BbPluginApi) {
       }
       if (
         req.environment.type === "provider" &&
-        (req.environment.environmentProviderId !== "project-checkout" ||
-          req.environment.machine?.type !== "existing" ||
+        // Fork: a worktree on the section's device is fine too; only the device has to match.
+        (req.environment.machine?.type !== "existing" ||
           (req.environment.machine.hostId !== f.hostId &&
             req.environment.machine.hostId !== pinnedHost))
       ) {
