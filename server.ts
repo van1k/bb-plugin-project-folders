@@ -3803,7 +3803,8 @@ export default async function plugin(bb: BbPluginApi) {
                   !Array.isArray(req.environment.inputs)
                     ? req.environment.inputs
                     : {}),
-                  path: f.path,
+                  // Fork: only project-checkout takes a path; git-worktree rejects unknown keys.
+                  ...(req.environment.environmentProviderId === "project-checkout" ? { path: f.path } : {}),
                 },
               }
             : {
